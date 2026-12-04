@@ -13,36 +13,76 @@
   </head>
   <body>
     <header>
-      <a href="index.html"><img src="logo.svg" alt="Yuriy Doychev — home" /></a>
+      <a href="index.html"
+        ><img src="images/logo.svg" alt="Yuriy Doychev — home"
+      /></a>
       <nav>
-        <button></button>
+        <button aria-label="Open menu"></button>
         <ul>
-          <li><a href="#">Home</a></li>
-          <li><a href="#">Projects</a></li>
-          <li><a href="#"></a>About</li>
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="about.html">About</a></li>
         </ul>
       </nav>
     </header>
     <main>
       <section>
-        <h1></h1>
-        <p></p>
+        <h1>Yuriy Doychev</h1>
+        <p>
+          I build responsive websites with HTML, CSS and JavaScript, and write
+          about what I learn along the way.
+        </p>
+      </section>
+      <section>
+        <h2>Latest from the journal</h2>
+        <article>
+          <img src="images/post-2.jpg" alt="Jimmy's Diner app" />
+          <time datetime="2026-11-02">Nov 2, 2026</time>
+          <h3>
+            <a href="post.html"
+              >What Jimmy's Diner taught me about data and events</a
+            >
+          </h3>
+          <p>
+            Here's what else a small ordering app taught me about event
+            delegation, array methods, and keeping data as the single source of
+            truth.
+          </p>
+        </article>
+        <article>
+          <img
+            src="images/post-1.jpg"
+            alt="Oldagram feed with three posts on a phone screen"
+          />
+          <time datetime="2026-08-14">Aug 14, 2026</time>
+          <h3>
+            <a href="post.html">Building Instagram without a framework</a>
+          </h3>
+          <p>
+            Building a feed without a framework taught me more about the DOM
+            than any tutorial. Here's how a simple for loop and a data array
+            became an Instagram-style page.
+          </p>
+        </article>
+        <article>
+          <img src="images/post-3.jpg" alt="Yuriy Doychev Business Card" />
+          <time datetime="2025-10-02">Oct 2, 2026</time>
+          <h3><a href="post.html">My first project: a business card</a></h3>
+          <p>
+            Every journey starts somewhere. Mine started with a simple business
+            card page, and it taught me how much thought goes into a few lines
+            of HTML and CSS.
+          </p>
+        </article>
+        <button>View more</button>
       </section>
     </main>
-    <section>
-      <article>
-        <img src="images/post-1.jpg" alt="empty" />
-        <time datetime=""></time>
-        <a href=""><h3></h3></a>
-        <p></p>
-      </article>
-      <button></button>
-    </section>
     <footer>
       <ul>
-        <li><a href="#"></a></li>
-        <li><a href="#"></a></li>
-        <li><a href="mailto:yuriy@doychev.dev"></a></li>
+        <li><a href="https://github.com/Yurdoy">GitHub</a></li>
+        <li><a href="https://x.com/DoychevDev">X</a></li>
+        <li><a href="https://bsky.app/profile/doychev.dev">Bluesky</a></li>
+        <li><a href="mailto:yuriy@doychev.dev">Email</a></li>
       </ul>
       <p>© 2026 Yuriy Doychev</p>
     </footer>
