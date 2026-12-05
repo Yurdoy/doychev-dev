@@ -1,9 +1,29 @@
 :root {
+  /* Colors */
   --color-text: #12070c;
-  --color-surface: #fffbfa;
+  --color-background: #fffbfa;
   --color-primary: #c1cadd;
   --color-secondary: #4a485b;
   --color-accent: #8a6605;
+
+  /* Fonts */
+  --font-heading: "Cutive", serif;
+  --font-body: "Kameron", serif;
+
+  /* Font Sizes */
+  --fs-body: 1rem; /* 16px */
+  --fs-small: 0.833rem; /* date */
+  --fs-h3: 1.44rem;
+  --fs-h2: 2.074rem;
+  --fs-h1: 2.488rem;
+}
+
+[data-theme="dark"] {
+  --color-text: #f8edf2;
+  --color-background: #151507;
+  --color-primary: #222b3f;
+  --color-secondary: #a6a4b7;
+  --color-accent: #fad775;
 }
 
 *,
