@@ -54,3 +54,18 @@ img {
   display: block;
   max-width: 100%;
 }
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  padding: 1.1875rem;
+  align-items: center;
+}
+
+.nav__list {
+  display: none;
+}
+
+.nav__list--open {
+  display: block;
+}
