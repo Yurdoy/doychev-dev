@@ -71,6 +71,46 @@ img {
   width: 3rem;
 }
 
+.nav__btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--color-text);
+  width: 2.75rem;
+  height: 2.75rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.nav__icon,
+.nav__icon::before,
+.nav__icon::after {
+  display: block;
+  width: 1.5rem;
+  height: 2px;
+  background-color: currentColor;
+  border-radius: 2px;
+}
+
+.nav__icon {
+  position: relative;
+}
+
+.nav__icon::before {
+  content: "";
+  position: absolute;
+  top: -0.5rem;
+  left: 0;
+}
+
+.nav__icon::after {
+  content: "";
+  position: absolute;
+  top: 0.5rem;
+  left: 0;
+}
+
 .nav__list {
   display: none;
 }
