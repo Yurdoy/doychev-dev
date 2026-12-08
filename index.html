@@ -19,12 +19,23 @@
   </head>
   <body>
     <header class="header">
-      <a class="header__logo-link" href="index.html"
-        ><img
-          class="header__logo"
-          src="images/logo.svg"
-          alt="Yuriy Doychev — home"
-      /></a>
+      <a
+        class="header__logo-link"
+        href="index.html"
+        aria-label="Yuriy Doychev - home"
+      >
+        <svg class="header__logo" viewBox="0 0 64 40" aria-hidden="true">
+          <text
+            x="0"
+            y="32"
+            font-family="Cutive, serif"
+            font-size="32"
+            fill="currentColor"
+          >
+            YD
+          </text>
+        </svg>
+      </a>
       <nav class="nav">
         <button class="nav__btn" aria-label="Open menu">Button</button>
         <ul class="nav__list">
