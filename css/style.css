@@ -78,9 +78,13 @@ img {
   color: var(--color-text);
   width: 2.75rem;
   height: 2.75rem;
-  display: flex;
   justify-content: center;
   align-items: center;
+  display: none;
+}
+
+.js .nav__btn {
+  display: flex;
 }
 
 .nav__icon,
@@ -111,10 +115,10 @@ img {
   left: 0;
 }
 
-.nav__list {
+.js .nav__list {
   display: none;
 }
 
-.nav__list--open {
+.js .nav__list--open {
   display: block;
 }
