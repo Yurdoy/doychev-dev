@@ -151,3 +151,32 @@ img {
 .nav__link[aria-current="page"] {
   border-left-color: var(--color-accent);
 }
+
+@media (min-width: 35.5em) {
+  .js .nav__btn {
+    display: none;
+  }
+
+  .js .nav__list,
+  .nav__list {
+    display: flex;
+    gap: 1rem;
+  }
+
+  .nav__link {
+    border-bottom: 5px solid transparent;
+    border-left: none;
+    padding: 0.5rem;
+  }
+
+  .nav__link[aria-current="page"] {
+    border-bottom-color: var(--color-accent);
+  }
+
+  .js .nav__list--open {
+    display: flex;
+    position: static;
+    box-shadow: none;
+    background: none;
+  }
+}
