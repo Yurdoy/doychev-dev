@@ -5,6 +5,7 @@
   --color-primary: #c1cadd;
   --color-secondary: #4a485b;
   --color-accent: #8a6605;
+  --color-on-image: #fffbfa;
 
   /* Fonts */
   --font-heading: "Cutive", serif;
@@ -150,6 +151,29 @@ img {
 
 .nav__link[aria-current="page"] {
   border-left-color: var(--color-accent);
+}
+
+.hero {
+  display: flex;
+  min-height: 50vh;
+  padding: 1.1875rem;
+  background-image:
+    linear-gradient(rgb(18 7 12 / 60%), rgb(18 7 12 / 40%)),
+    url(../images/hero-desk-crop.webp);
+  background-size: cover;
+  background-position: center;
+  color: var(--color-on-image);
+  flex-direction: column;
+  justify-content: start;
+  gap: 0.5rem;
+}
+
+.hero__title {
+  font-size: var(--fs-h1);
+}
+
+.hero__text {
+  max-width: 40ch;
 }
 
 @media (min-width: 35.5em) {
