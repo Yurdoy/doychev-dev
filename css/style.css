@@ -204,6 +204,11 @@ img {
   font-size: var(--fs-h2);
 }
 
+.posts__list {
+  display: grid;
+  gap: 2rem;
+}
+
 .post-card {
   display: flex;
   flex-direction: column;
@@ -276,6 +281,16 @@ img {
     position: static;
     box-shadow: none;
     background: none;
+  }
+
+  .posts__list {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 60em) {
+  .posts__list {
+    grid-template-columns: repeat(3, 1fr);
   }
 }
 
