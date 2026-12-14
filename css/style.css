@@ -6,6 +6,7 @@
   --color-secondary: #4a485b;
   --color-accent: #8a6605;
   --color-on-image: #fffbfa;
+  --color-accent-on-image: #9d8883;
 
   /* Fonts */
   --font-heading: "Cutive", serif;
@@ -176,6 +177,21 @@ img {
   max-width: 40ch;
 }
 
+.hero__link {
+  margin-top: auto;
+  align-self: flex-start;
+  color: var(--color-on-image);
+  border: 1px solid var(--color-accent-on-image);
+  padding: 0.75rem 1rem;
+  text-decoration: none;
+}
+
+.hero__link:hover,
+.hero__link:focus-visible {
+  background: var(--color-accent-on-image);
+  color: var(--color-text);
+}
+
 @media (min-width: 35.5em) {
   .js .nav__btn {
     display: none;
@@ -202,5 +218,11 @@ img {
     position: static;
     box-shadow: none;
     background: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
   }
 }
