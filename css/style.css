@@ -19,6 +19,11 @@
   --fs-h3: 1.44rem;
   --fs-h2: 2.074rem;
   --fs-h1: 2.488rem;
+
+  /* Content Sizes */
+  --content-width: 70rem;
+  --page-padding: 1.1875rem;
+  --page-gutter: max(var(--page-padding), (100% - var(--content-width)) / 2);
 }
 
 [data-theme="dark"] {
@@ -61,9 +66,10 @@ img {
 .header {
   display: flex;
   justify-content: space-between;
-  padding: 1.1875rem;
+  padding: var(--page-padding);
   align-items: center;
   position: relative;
+  padding-inline: var(--page-gutter);
 }
 
 .header__logo-link {
@@ -140,7 +146,7 @@ img {
 
 .nav__link {
   display: block;
-  padding: 0.75rem 1.1875rem;
+  padding: 0.75rem var(--page-padding);
   text-decoration: none;
   color: var(--color-text);
   border-left: 5px solid transparent;
@@ -158,7 +164,7 @@ img {
 .hero {
   display: flex;
   min-height: 50vh;
-  padding: 1.1875rem;
+  padding: var(--page-padding);
   background-image:
     linear-gradient(rgb(18 7 12 / 60%), rgb(18 7 12 / 40%)),
     url(../images/hero-desk-crop.webp);
@@ -168,6 +174,7 @@ img {
   flex-direction: column;
   justify-content: start;
   gap: 0.5rem;
+  padding-inline: var(--page-gutter);
 }
 
 .hero__title {
@@ -196,8 +203,9 @@ img {
 .posts {
   display: flex;
   flex-direction: column;
-  padding: 2rem 1.1875rem;
+  padding: 2rem var(--page-padding);
   gap: 2rem;
+  padding-inline: var(--page-gutter);
 }
 
 .posts__title {
@@ -260,8 +268,9 @@ img {
   flex-direction: column;
   align-items: center;
   gap: 1rem;
-  padding: 1rem 1.1875rem;
+  padding: 1rem var(--page-padding);
   border-top: 2px solid var(--color-accent);
+  padding-inline: var(--page-gutter);
 }
 
 .footer__brand {
