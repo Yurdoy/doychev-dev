@@ -63,6 +63,13 @@ img {
   max-width: 100%;
 }
 
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
 .header {
   display: flex;
   justify-content: space-between;
@@ -267,10 +274,26 @@ img {
 
 .posts__btn {
   display: none;
+  align-self: center;
+  background: transparent;
+  border: 1px solid var(--color-accent);
+  padding: 0.75rem 1rem;
+  color: var(--color-text);
+  cursor: pointer;
 }
 
 .js .posts__btn {
   display: block;
+}
+
+.posts__btn:hover {
+  background: var(--color-accent);
+  color: var(--color-background);
+}
+
+.posts__btn:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
 }
 
 .js .post-card--extra {
