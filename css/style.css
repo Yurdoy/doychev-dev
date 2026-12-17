@@ -265,6 +265,22 @@ img {
   outline-offset: 2px;
 }
 
+.posts__btn {
+  display: none;
+}
+
+.js .posts__btn {
+  display: block;
+}
+
+.js .post-card--extra {
+  display: none;
+}
+
+.js .posts__list--expanded .post-card--extra {
+  display: flex;
+}
+
 .footer {
   display: flex;
   flex-direction: column;

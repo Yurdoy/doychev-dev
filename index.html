@@ -72,7 +72,7 @@
       </section>
       <section class="posts" id="posts">
         <h2 class="posts__title">Latest from the journal</h2>
-        <div class="posts__list">
+        <div class="posts__list" id="posts-list">
           <article class="post-card">
             <img
               class="post-card__image"
@@ -134,7 +134,7 @@
               methods, and keeping data as the single source of truth.
             </p>
           </article>
-          <article class="post-card">
+          <article class="post-card post-card--extra">
             <img
               class="post-card__image"
               src="images/post-twimba.webp"
@@ -155,7 +155,7 @@
               users' text from running as code.
             </p>
           </article>
-          <article class="post-card">
+          <article class="post-card post-card--extra">
             <img
               class="post-card__image"
               src="images/post-oldagram.webp"
@@ -175,7 +175,7 @@
               became an Instagram-style page.
             </p>
           </article>
-          <article class="post-card">
+          <article class="post-card post-card--extra">
             <img
               class="post-card__image"
               src="images/post-business-card.webp"
@@ -196,7 +196,13 @@
             </p>
           </article>
         </div>
-        <button class="posts__btn">View more</button>
+        <button
+          class="posts__btn"
+          aria-controls="posts-list"
+          aria-expanded="false"
+        >
+          View more
+        </button>
       </section>
     </main>
     <footer class="footer">
