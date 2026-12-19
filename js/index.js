@@ -10,9 +10,11 @@ navButton.addEventListener("click", function () {
   navButton.setAttribute("aria-label", buttonLabel);
 });
 
-postsButton.addEventListener("click", function () {
-  const isExpanded = postsList.classList.toggle("posts__list--expanded");
-  const postsButtonLabel = isExpanded ? "View less" : "View more";
-  postsButton.setAttribute("aria-expanded", String(isExpanded));
-  postsButton.textContent = postsButtonLabel;
-});
+if (postsButton) {
+  postsButton.addEventListener("click", function () {
+    const isExpanded = postsList.classList.toggle("posts__list--expanded");
+    const postsButtonLabel = isExpanded ? "View less" : "View more";
+    postsButton.setAttribute("aria-expanded", String(isExpanded));
+    postsButton.textContent = postsButtonLabel;
+  });
+}
