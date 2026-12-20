@@ -81,15 +81,64 @@
           alt="Jimmy's Diner menu with a burger banner and a pizza item"
         />
         <div class="post__content">
-          <h2>Events</h2>
+          <h2>One listener for every button</h2>
+          <p>
+            Each menu item in the design has a round "+" button. I put an SVG
+            icon inside it, and that's where my first problem started.
+          </p>
+          <p>
+            When you click the icon, <code>e.target</code> isn't the button.
+            It's the <code>&lt;svg&gt;</code>, or even the
+            <code>&lt;path&gt;</code> inside it, and neither of them has my
+            <code>data-add</code> attribute. So how do I know which button was
+            clicked?
+          </p>
+          <p>
+            The answer is event delegation. A click doesn't stay where it
+            happens: the event bubbles up from the icon to the button, then to
+            the menu item, the section, the body and finally the document. So
+            instead of a listener on every button, I put one listener on the
+            document. It also survives re-renders: the order list is rebuilt
+            with <code>innerHTML</code> every time it changes, and listeners
+            attached to the old buttons would disappear with them.
+          </p>
+          <p>
+            Inside the listener I use <code>closest()</code>. It starts at the
+            clicked element and walks up through its ancestors until it finds
+            one that matches the selector, including the element itself. So
+            <code>e.target.closest("[data-add]")</code> returns the button
+            whether I clicked its edge, the icon or the path inside it. If I put
+            something else inside the button later, nothing breaks. If the click
+            wasn't on a button at all, <code>closest()</code> returns
+            <code>null</code>, so I check for that first.
+          </p>
+          <pre><code>document.addEventListener("click", function (e) {
+  const addBtn = e.target.closest("[data-add]");
+  if (addBtn) {
+    handleAddClick(addBtn.dataset.add); // converted with Number() inside
+  }
+
+  const removeBtn = e.target.closest("[data-remove]");
+  if (removeBtn) {
+    handleRemoveClick(removeBtn.dataset.remove);
+  }
+
+  // ...same pattern for the complete order and theme buttons
+});</code></pre>
+          <p>
+            One more trap: <code>dataset</code> values are always strings,
+            because HTML attributes are just text. My menu ids are numbers, and
+            <code>"3" === 3</code> is <code>false</code>, so
+            <code>find()</code> would never match. Wrapping the value in
+            <code>Number()</code> fixed it.
+          </p>
+          <h2>Data first, then the screen</h2>
           <p>Text about events.</p>
-          <h2>Data</h2>
+          <h2>Letting the form do its job</h2>
           <p>Text about events.</p>
-          <h2>Forms</h2>
+          <h2>Built for keyboards and screen readers</h2>
           <p>Text about events.</p>
-          <h2>Accessibility</h2>
-          <p>Text about events.</p>
-          <h2>Extras</h2>
+          <h2>Small things that made it feel real</h2>
           <p>Text about events.</p>
         </div>
       </article>
