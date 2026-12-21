@@ -133,7 +133,54 @@
             <code>Number()</code> fixed it.
           </p>
           <h2>Data first, then the screen</h2>
-          <p>Text about events.</p>
+          <p>
+            The order lives in one place: an array. Not on the screen, in the
+            data. When something happens, I don't touch the DOM. I change the
+            array and call <code>renderOrder()</code>, which rebuilds the list,
+            the total and the visibility of the order section from it. Because
+            all three come from the same source, they can never disagree.
+          </p>
+          <p>
+            The moment it clicked was after payment. I wrote one line,
+            <code>orderArray = []</code>, rendered again, and everything
+            followed: the list emptied, the total dropped to zero and the order
+            section disappeared. Not a single line of DOM code.
+          </p>
+          <p>
+            So array methods are tools for changing data, not the screen.
+            <code>find()</code> looks up a menu item by its id,
+            <code>push()</code> adds it to the order,
+            <code>splice(index, 1)</code> removes exactly one item, and
+            <code>reduce()</code>
+            adds up the total. None of them changes what you see. The screen
+            changes because I call render afterwards.
+          </p>
+          <p>
+            The same idea works for any kind of state: an object, a number, a
+            boolean. Change the value, re-render, and the interface simply
+            reflects it.
+          </p>
+          <p>Showing and hiding the order section is a good example:</p>
+          <pre><code>document
+  .querySelector(".order")
+  .classList.toggle("hidden", orderArray.length === 0);</code></pre>
+          <p>
+            Without the second argument, <code>toggle()</code> flips the class:
+            if it's there, it's removed, and the other way round. The result
+            depends on what happened before. With the second argument, the past
+            doesn't matter: <code>true</code> adds the class,
+            <code>false</code> removes it. So the section is hidden exactly when
+            the order is empty, however we got there.
+          </p>
+          <p>
+            But <code>toggle()</code> isn't always the right tool. The
+            confirmation message after payment doesn't depend on anything in the
+            data. It appears because something happened: the customer paid.
+            There's no condition to calculate <code>true</code> or
+            <code>false</code> from, so I show it with an explicit
+            <code>classList.remove("hidden")</code> when the form is submitted,
+            and hide it with <code>add()</code> when it's no longer needed.
+          </p>
           <h2>Letting the form do its job</h2>
           <p>Text about events.</p>
           <h2>Built for keyboards and screen readers</h2>
