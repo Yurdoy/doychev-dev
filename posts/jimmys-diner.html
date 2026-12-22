@@ -251,7 +251,87 @@
   handlePayment(customerName);
 });</code></pre>
           <h2>Built for keyboards and screen readers</h2>
-          <p>Text about events.</p>
+          <p>
+            Most buttons in this app are just icons. That works for the eyes,
+            but a screen reader has nothing to read. An
+            <code>aria-label</code> gives each button a name, and the best names
+            describe the action, not the picture: not "plus", but "Add Pizza to
+            order".
+          </p>
+          <p>A few more small fixes, each solving one specific problem:</p>
+          <ul>
+            <li>
+              <code>:focus-visible</code> shows a clear outline when someone
+              moves through the page with the keyboard, but not after a mouse
+              click.
+            </li>
+            <li>
+              The form labels are hidden with a
+              <code>visually-hidden</code> class, not
+              <code>display: none</code>. The difference:
+              <code>display: none</code> hides an element from everyone, screen
+              readers included, while <code>visually-hidden</code>
+              only removes it from view. Every field still has a name.
+            </li>
+            <li>
+              The confirmation message has <code>role="status"</code>. When its
+              text changes, the screen reader announces it politely, without
+              interrupting what it's reading.
+            </li>
+            <li>
+              When the payment modal opens, <code>focus()</code> moves straight
+              to the name field. Otherwise a keyboard user would be left on a
+              button behind the overlay.
+            </li>
+          </ul>
+          <p>The part I'm happiest with is the star rating.</p>
+          <p>
+            Stars mean choosing one value out of five, and HTML already has an
+            element for exactly that: radio buttons with the same
+            <code>name</code>, grouped in a <code>fieldset</code> with a
+            <code>legend</code>. Building it from five
+            <code>&lt;button&gt;</code> or <code>&lt;span&gt;</code> elements
+            would mean writing all the behaviour myself. With radios, I got it
+            for free:
+          </p>
+          <ul>
+            <li>arrow keys move between the options;</li>
+            <li>
+              a screen reader announces the group and the choice, something like
+              "Rate your experience, 4 stars, 4 of 5";
+            </li>
+            <li>the browser keeps track of which star is selected.</li>
+          </ul>
+          <p>
+            The radio circles are hidden with the same
+            <code>visually-hidden</code> class, and the stars are their labels.
+            Each label holds two things: a ★ that's hidden from screen readers
+            with <code>aria-hidden="true"</code>, and a visually hidden "1 star"
+            that only screen readers announce. Clicking a star selects its
+            radio. The highlighting is pure CSS: <code>:checked</code>, the
+            <code>+</code> and <code>~</code> combinators and
+            <code>:has()</code>. No JavaScript at all.
+          </p>
+          <pre><code>&lt;fieldset class="rating__fieldset"&gt;
+  &lt;legend&gt;Rate your experience&lt;/legend&gt;
+  &lt;input
+    type="radio"
+    name="rating"
+    value="1"
+    id="rating-1"
+    class="rating__input visually-hidden"
+  /&gt;
+  &lt;label for="rating-1" class="rating__label"&gt;
+    &lt;span aria-hidden="true"&gt;&amp;#9733;&lt;/span&gt;
+    &lt;span class="visually-hidden"&gt;1 star&lt;/span&gt;
+  &lt;/label&gt;
+  &lt;!-- ...four more pairs, from 2 to 5 stars --&gt;
+&lt;/fieldset&gt;</code></pre>
+          <p>
+            Lighthouse in DevTools gave the app 100 for accessibility. But an
+            automated check only catches what a machine can see, so a perfect
+            score is a starting point, not proof.
+          </p>
           <h2>Small things that made it feel real</h2>
           <p>Text about events.</p>
         </div>
