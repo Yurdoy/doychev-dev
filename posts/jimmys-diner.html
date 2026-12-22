@@ -182,7 +182,74 @@
             and hide it with <code>add()</code> when it's no longer needed.
           </p>
           <h2>Letting the form do its job</h2>
-          <p>Text about events.</p>
+          <p>
+            The easiest way to make a field mandatory is the HTML
+            <code>required</code> attribute. For a specific format there's
+            <code>pattern</code>, which checks the value against a regular
+            expression. Add a <code>title</code>, and the browser shows it as a
+            hint when the value doesn't match. <code>maxlength</code> goes well
+            with it: it simply stops you from typing more characters than
+            allowed.
+          </p>
+          <pre><code>&lt;input
+  type="text"
+  inputmode="numeric"
+  name="cvv"
+  pattern="\d{3,4}"
+  maxlength="4"
+  title="3 to 4 digits"
+  required
+/&gt;</code></pre>
+          <p>
+            I kept <code>type="text"</code> and added
+            <code>inputmode="numeric"</code> to get a digit keyboard on phones.
+            <code>type="number"</code> would add spinner arrows and could drop a
+            leading zero, and a CVV isn't a number: it's a string of digits.
+          </p>
+          <p>
+            The catch is that the browser only runs these checks when the form
+            is submitted, so it matters which event I listen for.
+          </p>
+          <p>
+            A <code>click</code> listener on the Pay button looks like the
+            obvious choice. But <code>click</code> fires the moment the button
+            is pressed, before any validation, so my code would run even with
+            empty fields. The right event is <code>submit</code> on the form.
+            Here's the order of things:
+          </p>
+          <ol>
+            <li>The user presses the button, or Enter in any field.</li>
+            <li>
+              The browser checks <code>required</code> and <code>pattern</code>.
+              If something's wrong, it shows a hint and stops.
+              <code>submit</code> never fires.
+            </li>
+            <li>
+              If everything passes, the browser fires <code>submit</code>, and
+              my code runs.
+            </li>
+            <li>
+              Then comes the browser's default action: it sends the form and
+              reloads the page.
+            </li>
+          </ol>
+          <p>
+            That reload is the last trap. Without
+            <code>e.preventDefault()</code> in the handler, the page reloads and
+            the whole order disappears.
+          </p>
+          <p>
+            Finally, <code>FormData</code> reads the form in one go.
+            <code>new FormData(form)</code> collects every field into key–value
+            pairs, where the key is the field's <code>name</code> attribute. A
+            field without a <code>name</code> is simply left out. That's how I
+            got the customer's name for the thank-you message.
+          </p>
+          <pre><code>modalForm.addEventListener("submit", function (e) {
+  e.preventDefault();
+  const customerName = new FormData(modalForm).get("name");
+  handlePayment(customerName);
+});</code></pre>
           <h2>Built for keyboards and screen readers</h2>
           <p>Text about events.</p>
           <h2>Small things that made it feel real</h2>
