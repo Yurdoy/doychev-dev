@@ -333,7 +333,78 @@
             score is a starting point, not proof.
           </p>
           <h2>Small things that made it feel real</h2>
-          <p>Text about events.</p>
+          <p>
+            The original project was just a menu and a checkout. I added a few
+            extras, and the one I enjoyed most started with a business question,
+            not a code one.
+          </p>
+          <p>
+            Restaurants usually discount the items that sell less, or pair them
+            with the ones that earn more. In my menu that's pizza and beer, so
+            the deal is 15% off a pizza and a beer ordered together. But next
+            month the slow seller might be the burger. So the rule shouldn't be
+            hard-coded. I moved it into <code>data.js</code>, next to the menu:
+            these item ids, this discount. Changing the promotion means editing
+            one object, not the logic. It's the same "data as the source of
+            truth" idea, applied to a business rule.
+          </p>
+          <p>
+            The check itself is two calls to <code>some()</code>, which answers
+            one question: is there at least one item in the array that matches?
+            If the order has no pizza or no beer,
+            <code>getDiscount()</code> returns <code>0</code> straight away.
+            That early <code>return</code> keeps the function flat, without the
+            rest of the code wrapped in a big <code>if</code>. Prices come from
+            the menu through <code>find()</code>, so if a price changes, the
+            discount follows. The "Meal deal" line before the total uses the
+            same <code>toggle()</code> trick as the order section: it's hidden
+            when the discount is zero.
+          </p>
+          <pre><code>function getDiscount() {
+  const hasPizza = orderArray.some((item) => item.id === pizzaId);
+  const hasBeer = orderArray.some((item) => item.id === beerId);
+  if (!hasPizza || !hasBeer) {
+    return 0;
+  }
+
+  const pizzaPrice = menuArray.find((item) => item.id === pizzaId).price;
+  const beerPrice = menuArray.find((item) => item.id === beerId).price;
+
+  return (pizzaPrice + beerPrice) * discountRate;
+}</code></pre>
+          <p>Every price on the page goes through one small helper:</p>
+          <pre><code>function formatPrice(amount) {
+  return `$${amount.toFixed(2)}`;
+}</code></pre>
+          <p>
+            <code>toFixed(2)</code> always gives two decimals, so
+            <code>12</code> becomes <code>$12.00</code>. If I ever need euros, I
+            change one function, not every template.
+          </p>
+          <p>
+            The last extra was a dark theme. All the colours were already CSS
+            custom properties, so a theme is just a second set of values for the
+            same variables:
+          </p>
+          <pre><code>[data-theme="dark"] {
+  --color-bg: #121212;
+  --color-text: #f0f0f0;
+  --color-border: #333;
+  /* ...and a few more */
+}</code></pre>
+          <p>
+            The toggle is a real <code>&lt;button&gt;</code> with an
+            <code>aria-label</code> and <code>aria-pressed</code>, so a screen
+            reader knows it's a switch and whether it's on. On click, JavaScript
+            does exactly one thing: it changes <code>data-theme</code> on the
+            <code>&lt;html&gt;</code> element and updates
+            <code>aria-pressed</code>. CSS handles every colour, and even the
+            icon.
+          </p>
+          <p>
+            Which, looking back, is this whole post in one feature: JavaScript
+            changes the state, and the screen follows.
+          </p>
         </div>
       </article>
       <section class="posts">
