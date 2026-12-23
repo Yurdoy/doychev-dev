@@ -304,6 +304,26 @@ textarea {
   display: flex;
 }
 
+.post {
+  max-width: 70ch;
+  margin-inline: auto;
+  padding: 2rem;
+}
+
+.post__content > * + * {
+  margin-top: 1rem;
+}
+
+.post__content h2 {
+  margin-top: 2.5rem;
+}
+
+.post__content pre {
+  overflow-block: scroll;
+  background-color: var(--color-primary);
+  border-radius: 2px;
+}
+
 .footer {
   display: flex;
   flex-direction: column;
