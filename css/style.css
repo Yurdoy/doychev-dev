@@ -248,7 +248,8 @@ pre code {
   color: var(--color-primary);
 }
 
-.post-card__image {
+.post-card__image,
+.post__image {
   width: 100%;
   aspect-ratio: 16 / 9;
   object-fit: cover;
@@ -320,6 +321,28 @@ pre code {
   max-width: 70ch;
   margin-inline: auto;
   padding: 2rem var(--page-padding);
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.post__header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.post__date {
+  font-size: var(--fs-small);
+  color: var(--color-secondary);
+}
+
+.post__title {
+  font-size: var(--fs-h1);
+}
+
+.post__intro {
+  font-size: 1.2rem;
 }
 
 .post__content > * + * {
