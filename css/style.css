@@ -70,6 +70,18 @@ textarea {
   font: inherit;
 }
 
+code {
+  font-family: monospace;
+  background-color: var(--color-primary);
+  padding: 0.1em 0.3em;
+  border-radius: 2px;
+}
+
+pre code {
+  padding: 0;
+  background: none;
+}
+
 .header {
   display: flex;
   justify-content: space-between;
@@ -307,7 +319,7 @@ textarea {
 .post {
   max-width: 70ch;
   margin-inline: auto;
-  padding: 2rem;
+  padding: 2rem var(--page-padding);
 }
 
 .post__content > * + * {
@@ -319,9 +331,16 @@ textarea {
 }
 
 .post__content pre {
-  overflow-block: scroll;
+  overflow-x: auto;
+  overflow-inline: auto;
   background-color: var(--color-primary);
   border-radius: 2px;
+  padding: 1rem;
+}
+
+.post__content ul,
+.post__content ol {
+  padding-left: 1.5em;
 }
 
 .footer {
