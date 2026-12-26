@@ -24,6 +24,7 @@
   --content-width: 70rem;
   --page-padding: 1.1875rem;
   --page-gutter: max(var(--page-padding), (100% - var(--content-width)) / 2);
+  --reading-width: 70ch;
 }
 
 [data-theme="dark"] {
@@ -80,6 +81,18 @@ code {
 pre code {
   padding: 0;
   background: none;
+}
+
+dt {
+  font-weight: bold;
+}
+
+dd {
+  padding-left: 1rem;
+}
+
+dd + dt {
+  margin-top: 0.75rem;
 }
 
 .header {
@@ -317,10 +330,14 @@ pre code {
   display: flex;
 }
 
-.post {
-  max-width: 70ch;
+.post,
+.about {
+  max-width: var(--reading-width);
   margin-inline: auto;
   padding: 2rem var(--page-padding);
+}
+
+.post {
   display: flex;
   flex-direction: column;
   gap: 2rem;
@@ -364,6 +381,21 @@ pre code {
 .post__content ul,
 .post__content ol {
   padding-left: 1.5em;
+}
+
+.about > * + * {
+  margin-top: 1rem;
+}
+
+.about__image {
+  width: 14rem;
+  border-radius: 50%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.about h2 {
+  margin-top: 2.5rem;
 }
 
 .footer {
